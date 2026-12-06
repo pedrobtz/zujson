@@ -4,6 +4,8 @@
 
 ## zujson 0.1.1
 
+CRAN release: 2026-11-16
+
 ### Bug fixes
 
 - A `POSIXlt` data frame column, and a `POSIXlt` passed to

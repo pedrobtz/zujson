@@ -2,6 +2,11 @@
 
 ## zujson (development version)
 
+- Compiled routines can now be called only through their registered
+  symbols, as CRAN’s checks on R-devel ask
+  ([\#113](https://github.com/pedrobtz/zujson/issues/113)). Nothing
+  changes for users.
+
 ## zujson 0.1.1
 
 CRAN release: 2026-11-16

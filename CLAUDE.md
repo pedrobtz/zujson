@@ -407,14 +407,17 @@ editing by hand, and do not Americanise prose to silence the checker.
 ## Continuous integration
 
 - `R-CMD-check.yaml` calls r-actions' `r-cmd-check.yml@v1`.
-- `coverage.yaml` calls `coverage.yml`, pinned to a commit (v1.18.0).
+- `coverage.yaml` calls `coverage.yml`, pinned to a commit (v1.58.0).
 - `native-checks.yaml` calls r-actions' `sanitizers.yml` (UBSan over the
-  suite, and `tools/sanitizer-exercise.R` under clang-asan and gcc-asan),
-  `valgrind.yml`, `lto.yml`, `gctorture.yml` at step 100, `rchk.yml`
+  suite, and in the full profile `tools/sanitizer-exercise.R` under
+  clang-asan and gcc-asan), `valgrind.yml` (full profile only), `lto.yml`,
+  `gctorture.yml` (the wide quick step under a 10-minute budget on a pull
+  request; step 100 weekly and on dispatch, one `gctorture` issue while the
+  schedule is red), `rchk.yml`
   (blocking, `fail-on-findings: true`), `vendor.yml` (the vendored-source
   guard) and `cran-special.yml`. It also has its own `fuzz` job, which fuzzes
   the parser through the R API with `ZUJSON_FUZZ=50000`.
-- gctorture runs at step 100 rather than 20 because step 20 was not measured
+- gctorture's full run is at step 100 rather than 20 because step 20 was not measured
   to completion: 3.9 s untortured, 86 s at step 500 and 473 s at step 100.
   The reasoning is in the comment above the job; re-measure rather than
   extrapolate if this is revisited.
